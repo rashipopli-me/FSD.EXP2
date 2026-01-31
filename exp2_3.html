@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Experiment 2.3 - Drawing Board</title>
+</head>
+<body style="margin:0; font-family:Arial;">
+
+<!-- Header -->
+<div style="background:#1f2a36; color:white; padding:15px;">
+    <span style="font-size:22px; font-weight:bold;">Experiment 2</span>
+
+    <span style="float:right;">
+        <a href="exp2_1.html" style="color:white; margin-left:20px;">Experiment 2.1</a>
+        <a href="exp2_2.html" style="color:white; margin-left:20px;">Experiment 2.2</a>
+        <a href="exp2_3.html" style="color:white; margin-left:20px;">Experiment 2.3</a>
+    </span>
+</div>
+
+<h2 style="text-align:center;">Drawing Board</h2>
+
+<div style="text-align:center;">
+    <!-- width & height stored as attributes -->
+    <canvas id="board" width="600" height="400"
+        style="border:10px solid blue;"></canvas>
+</div>
+<script>
+var canvas = document.getElementById("board");
+var ctx = canvas.getContext("2d");
+var w = canvas.getAttribute("width");
+var h = canvas.getAttribute("height");
+var drawing = false;
+canvas.addEventListener("mousedown", function(e) {
+    drawing = true;
+    ctx.beginPath();
+    ctx.moveTo(e.offsetX, e.offsetY);
+});
+
+// when mouse moves (while pressed)
+canvas.addEventListener("mousemove", function(e) {
+    if (drawing == true) {
+        ctx.lineTo(e.offsetX, e.offsetY);
+        ctx.stroke();
+    }
+});
+
+// when mouse is released
+canvas.addEventListener("mouseup", function() {
+    drawing = false;
+});
+
+// safety: stop if mouse leaves box
+canvas.addEventListener("mouseleave", function() {
+    drawing = false;
+});
+</script>
+
+</body>
+</html>
+
