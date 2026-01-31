@@ -1,0 +1,100 @@
+<html lang="en">
+
+<head>
+    <title>Product Filter</title>
+    <style>
+        body {
+            font-family: sans-serif;
+        }
+
+        .filter-box {
+            margin-bottom: 20px;
+        }
+
+        .product {
+            border: 1px solid #818080;
+            padding: 10px;
+            background-color: #ecebeb;
+            margin: 10px;
+            width: 200px;
+            box-sizing: border-box;
+        }
+
+        .products {
+            display: flex;
+            gap: 10px;
+            flex-direction: row;
+        }
+
+        .price {
+            font-weight: bold;
+        }
+
+        .tag {
+            display: inline-block;
+            padding: 4px 6px;
+            background: #4a90e2;
+            color: white;
+            font-size: 12px;
+        }
+    </style>
+</head>
+
+<body>
+    <div style="background:#1f2a36; color:white; padding:15px;">
+        <span style="font-size:22px; font-weight:bold;">Experiment 2</span>
+
+        <span style="float:right;">
+            <a href="exp2_1.html" style="color:white; margin-left:20px;">Experiment 2.1</a>
+            <a href="exp2_2.html" style="color:white; margin-left:20px;">Experiment 2.2</a>
+            <a href="exp2_3.html" style="color:white; margin-left:20px;">Experiment 2.3</a>
+        </span>
+    </div>
+
+    <h1>Product Filter</h1>
+    <div class="filter-box">
+        Filter by:
+        <select id="filter" onchange="filterProducts()">
+            <option value="all">All Products</option>
+            <option value="electronics">Electronics</option>
+            <option value="clothing">Clothing</option>
+        </select>
+    </div>
+    <div class="products">
+        <div class="product" data-category="electronics">
+            <h3>Wireless Headphones</h3>
+            <div class="price">$129.99</div>
+            <span class="tag">electronics</span>
+        </div>
+        <div class="product" data-category="clothing">
+            <h3>Cotton T-Shirt</h3>
+            <div class="price">$24.99</div>
+            <span class="tag">clothing</span>
+        </div>
+        <div class="product" data-category="electronics">
+            <h3>Bluetooth Speaker</h3>
+            <div class="price">$89.99</div>
+            <span class="tag">electronics</span>
+        </div>
+        <div class="product" data-category="clothing">
+            <h3>Denim Jeans</h3>
+            <div class="price">$59.99</div>
+            <span class="tag">clothing</span>
+        </div>
+        <script>
+            function filterProducts() {
+                var value = document.getElementById("filter").value;
+                var items = document.getElementsByClassName("product");
+                for (var i = 0; i < items.length; i++) {
+                    var category = items[i].getAttribute("data-category");
+                    if (value == "all" || value == category) {
+                        items[i].style.display = "";
+                    } else {
+                        items[i].style.display = "none";
+                    }
+                }
+            }
+        </script>
+</body>
+
+</html>
